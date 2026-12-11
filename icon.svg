@@ -1,7 +1,7 @@
 <svg width="20" height="20" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <g id="nexus-icon" transform="translate(60, 60)" fill="#05D505">
+  <g id="nexus-icon" transform="translate(60, 60)" fill="#00D639">
     <circle cx="0" cy="0" r="12"/>
-    <g stroke="#05D505" stroke-width="4.5">
+    <g stroke="#00D639" stroke-width="4.5">
       <g transform="rotate(0)">
         <line x1="10" y1="0" x2="36" y2="0" />
         <circle cx="44" cy="0" r="10"/>
