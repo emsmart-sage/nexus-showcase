@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { H2, SideBlade, Stack } from "sage-nexus-ui";
+import { H2, SideBlade, Stack } from "it-data-nexus-ui-library";
 import ComponentDemoPage from "../components/ComponentDemoPage";
 import {
   CoeCollapsedContent,

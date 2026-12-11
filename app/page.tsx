@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Card, Stack, useTokens } from "sage-nexus-ui";
+import { Card, Stack, useTokens } from "it-data-nexus-ui-library";
 import { ShowcasePage } from "./components/ShowcasePage";
 import { Tiles } from "../src/showcase/Tiles";
 

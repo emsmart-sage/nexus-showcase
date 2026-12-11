@@ -6,7 +6,7 @@ import {
   GlassPaper,
   GreenWaveBackground,
   Stack,
-} from "sage-nexus-ui";
+} from "it-data-nexus-ui-library";
 
 interface ComponentDemoPageProps {
   title: string;

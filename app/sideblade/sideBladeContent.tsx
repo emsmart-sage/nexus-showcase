@@ -9,7 +9,7 @@ import {
   Stack,
   TextField,
   Tooltip,
-} from "sage-nexus-ui";
+} from "it-data-nexus-ui-library";
 import { Add, BarChart, ForumOutlined, People } from "@mui/icons-material";
 import { useState } from "react";
 

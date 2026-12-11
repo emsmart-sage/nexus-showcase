@@ -1,6 +1,6 @@
 "use client";
 
-import { ThemeModeProvider } from "sage-nexus-ui";
+import { ThemeModeProvider } from "it-data-nexus-ui-library";
 import "../src/index.css";
 
 export default function RootLayout({
