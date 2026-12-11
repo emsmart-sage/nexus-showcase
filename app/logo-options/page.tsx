@@ -1,30 +1,25 @@
 "use client";
 
-import { Box, H2, H3, Paper, Stack } from "it-data-nexus-ui-library";
+import { Body1, Box, H2, H3, H4, Paper, Stack } from "it-data-nexus-ui-library";
 import { options } from "./data";
 import ComponentDemoPage from "../components/ComponentDemoPage";
 
 const OptionRow = ({
-  label,
+  optionNumber,
+  description,
   children,
 }: {
-  label: string;
+  optionNumber: string | number;
+  description: string;
   children: React.ReactNode;
 }) => (
-  <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-    <Box
-      component="span"
-      sx={{
-        fontSize: 11,
-        fontFamily: "monospace",
-        opacity: 0.55,
-        color: "var(--sage-text-default)",
-      }}
-    >
-      {label}
+  <Stack direction="column" spacing={1}>
+    <H4 sx={{ color: "text.secondary" }}>Option{optionNumber}</H4>
+    <Body1>{description}</Body1>
+    <Box sx={{ display: "flex", alignItems: "center", paddingTop: 1 }}>
+      {children}
     </Box>
-    <Box sx={{ display: "flex", alignItems: "center" }}>{children}</Box>
-  </Box>
+  </Stack>
 );
 
 
@@ -33,11 +28,12 @@ const LogoOptionsPage = () => {
   const title = "Logo Options";
 
   const sageOptions = options.filter(
-    (o) => o.label.includes("Sage") && !/^Option 7[A-Z]/.test(o.label),
+    (o) =>
+      o.description.includes("Sage") && !/^7[A-Z]/.test(String(o.optionNumber)),
   );
-  const arialOptions = options.filter((o) => o.label.includes("Arial"));
-  const option7Variants = options.filter(({ label }) =>
-    label.includes("Option 7"),
+  const arialOptions = options.filter((o) => o.description.includes("Arial"));
+  const option7Variants = options.filter(({ optionNumber }) =>
+    String(optionNumber).startsWith("7"),
   );
 
   return (
@@ -55,10 +51,14 @@ const LogoOptionsPage = () => {
         }}
       >
         <Paper sx={{ p: 2 }}>
-          <H3>Sage fonts</H3>
-          <Stack direction="column" spacing={6} sx={{ mt: 2 }}>
-            {sageOptions.map(({ label, Component }) => (
-              <OptionRow key={label} label={label}>
+          <H3 sx={{ mb: 4 }}>Sage fonts</H3>
+          <Stack direction="column" spacing={4} sx={{ mt: 2 }}>
+            {sageOptions.map(({ optionNumber, description, Component }) => (
+              <OptionRow
+                key={optionNumber}
+                optionNumber={optionNumber}
+                description={description}
+              >
                 <Component size="lg" />
               </OptionRow>
             ))}
@@ -66,10 +66,14 @@ const LogoOptionsPage = () => {
         </Paper>
 
         <Paper sx={{ p: 2 }}>
-          <H3>Option 7 variants following Brand guidance</H3>
-          <Stack direction="column" spacing={6} sx={{ mt: 2 }}>
-            {option7Variants.map(({ label, Component }) => (
-              <OptionRow key={label} label={label}>
+          <H3 sx={{ mb: 4 }}>Option 7 variants following Brand guidance</H3>
+          <Stack direction="column" spacing={4} sx={{ mt: 2 }}>
+            {option7Variants.map(({ optionNumber, description, Component }) => (
+              <OptionRow
+                key={optionNumber}
+                optionNumber={optionNumber}
+                description={description}
+              >
                 <Component size="lg" />
               </OptionRow>
             ))}
@@ -77,10 +81,14 @@ const LogoOptionsPage = () => {
         </Paper>
 
         <Paper sx={{ p: 2 }}>
-          <H3>Arial</H3>
-          <Stack direction="column" spacing={6} sx={{ mt: 2 }}>
-            {arialOptions.map(({ label, Component }) => (
-              <OptionRow key={label} label={label}>
+          <H3 sx={{ mb: 4 }}>Arial</H3>
+          <Stack direction="column" spacing={4} sx={{ mt: 2 }}>
+            {arialOptions.map(({ optionNumber, description, Component }) => (
+              <OptionRow
+                key={optionNumber}
+                optionNumber={optionNumber}
+                description={description}
+              >
                 <Component size="lg" />
               </OptionRow>
             ))}
